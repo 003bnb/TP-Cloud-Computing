@@ -78,4 +78,51 @@ stage('Deploiement de test') {
 }
 
     }
+
+    post {
+        success {
+            emailext(
+                to: '003bnb@gmail.com',
+                subject: "SUCCES - ${env.JOB_NAME} - Build #${env.BUILD_NUMBER}",
+                body: """
+Bonjour,
+
+La pipeline CI/CD s'est executee avec succes.
+
+Projet : ${env.JOB_NAME}
+Build : #${env.BUILD_NUMBER}
+Statut : SUCCES
+
+Consultez les details :
+${env.BUILD_URL}
+
+Cordialement,
+Jenkins
+"""
+            )
+        }
+
+        failure {
+            emailext(
+                to: '003bnb@gmail.com',
+                subject: "ECHEC - ${env.JOB_NAME} - Build #${env.BUILD_NUMBER}",
+                body: """
+Bonjour,
+
+La pipeline CI/CD a echoue.
+
+Projet : ${env.JOB_NAME}
+Build : #${env.BUILD_NUMBER}
+Statut : ECHEC
+
+Consultez les details :
+${env.BUILD_URL}
+
+Cordialement,
+Jenkins
+"""
+            )
+        }
+    }
+
 }
