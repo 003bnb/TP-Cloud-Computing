@@ -12,6 +12,7 @@ PAGE = """
     <h1>Bienvenue dans notre application CI/CD !</h1>
     <p>Cette application est déployée automatiquement avec Jenkins et Docker.</p>
     <p>Statut : Application opérationnelle.</p>
+<p>Déploiement automatique CI/CD testé avec succès.</p>
 </body>
 </html>
 """
